@@ -10,6 +10,16 @@ The default build targets a classic ESP32 with **4 MB flash, ST7789 320 × 240 l
 
 Back up existing firmware and personal data before changing partitions. A full erase is unnecessary on matching layouts. Keep an existing working firmware copy for recovery.
 
+## Flash over USB without Arduino IDE
+
+The included binaries are for the ST7789 configuration above. They were built with the versions listed below. The installer checks the file hashes in SHA256SUMS.txt before writing the bootloader, partition table, boot selection and application.
+
+1. Extract the **entire ZIP**. Close Serial Monitor and connect just the target board.
+2. On Windows with Python 3.11 or 3.12 installed, run **Flash-Windows.cmd**. It installs esptool 4.8.1 in a local virtual environment using an internet connection.
+3. Select the board's COM port and type **FLASH** after checking the board details. Keep USB connected until the write completes. Press RESET if necessary.
+
+On Linux or macOS install esptool 4.8.1 in a Python virtual environment and run `python flash.py` from this directory. To verify the build inputs or change hardware settings use the source route below.
+
 ## Install with Arduino IDE 2
 
 1. Extract the ZIP and open **FocusDroid/FocusDroid.ino**. Keep every header beside it.

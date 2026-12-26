@@ -1,6 +1,8 @@
 build/
 .pio/
-*.bin
 *.elf
 .env*
 secrets.h
+
+.flash-env/
+__pycache__/
